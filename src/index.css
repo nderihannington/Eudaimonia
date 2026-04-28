@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Inter:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-base: #FDFCF0;
+  --color-ink: #0D1B2A;
+  --color-ink-muted: #1B263B;
+
+  /* Accent Colors */
+  --color-ikigai: #E9C46A;
+  --color-hagakure: #264653;
+  --color-fives: #457B9D;
+  --color-shikata: #BDB2FF;
+  --color-mottainai: #81B29A;
+  --color-shoshin: #E76F51;
+
+  /* Aliases for convenience */
+  --color-saffron: var(--color-ikigai);
+  --color-forest: var(--color-hagakure);
+  --color-lavender: var(--color-shikata);
+  --color-sage: var(--color-mottainai);
+  --color-terra: var(--color-shoshin);
+  --color-sky: var(--color-fives);
+}
+
+@layer base {
+  body {
+    @apply bg-base text-ink font-sans antialiased font-semibold;
+    letter-spacing: -0.01em;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif font-black;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .text-smallcaps {
+    font-variant: small-caps;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-bold {
+    @apply px-8 py-4 bg-ink text-base text-[10px] uppercase tracking-[0.3em] font-black transition-all duration-300 active:scale-95 hover:bg-ink-muted shadow-[4px_4px_0px_0px_rgba(13,27,42,0.1)];
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User metadata and profile",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "JournalData": {
+      "title": "JournalData",
+      "description": "The user's 6 pillars of eudaimonia entries and prompts",
+      "type": "object",
+      "properties": {
+        "pillars": {
+          "type": "object",
+          "properties": {
+            "ikigai": { "type": "string" },
+            "hagakure": { "type": "string" },
+            "shikata": { "type": "string" },
+            "mottainai": { "type": "string" },
+            "shoshin": { "type": "string" },
+            "telos": { "type": "string" }
+          }
+        },
+        "customPrompts": {
+          "type": "object",
+          "properties": {
+            "ikigai": { "type": "string" },
+            "hagakure": { "type": "string" },
+            "shikata": { "type": "string" },
+            "mottainai": { "type": "string" },
+            "shoshin": { "type": "string" },
+            "telos": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pillars", "customPrompts", "updatedAt"]
+    },
+    "HighScores": {
+      "title": "HighScores",
+      "description": "User's best times for each difficulty level",
+      "type": "object",
+      "properties": {
+        "bestTimes": {
+          "type": "object",
+          "properties": {
+            "easy": { "type": "number" },
+            "medium": { "type": "number" },
+            "hard": { "type": "number" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bestTimes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/journal/state": {
+      "schema": "JournalData",
+      "description": "The user's persistent journal state"
+    },
+    "/users/{userId}/game/scores": {
+      "schema": "HighScores",
+      "description": "The user's best times in the Focus Practice game"
+    }
+  }
+}
